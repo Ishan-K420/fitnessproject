@@ -1,0 +1,930 @@
+/* Dark Theme Variables */
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --card-bg: white;
+    --border-color: #ddd;
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --card-bg: #2d2d2d;
+    --border-color: #444;
+    --primary-color: #8b9dc3;
+    --secondary-color: #9575cd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-brand h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+.theme-btn, .surprise-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover, .surprise-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Timer Section */
+.timer-section {
+    margin: 2rem 0;
+}
+
+.timer-display {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: inline-block;
+    backdrop-filter: blur(10px);
+}
+
+#timer {
+    font-size: 3rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.timer-controls button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.timer-controls button:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1);
+}
+
+/* Achievements */
+.achievements {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+#streak-counter {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#badges {
+    display: flex;
+    gap: 10px;
+}
+
+.badge {
+    background: gold;
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 20%, 60%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    80% { transform: translateY(-5px); }
+}
+
+/* Body Map Section */
+.body-map-section {
+    padding: 3rem 0;
+    background: white;
+}
+
+/* Muscle Selector Dropdown */
+.muscle-selector {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.muscle-selector h3 {
+    margin-bottom: 1rem;
+    color: #2d3436;
+}
+
+.muscle-dropdown {
+    width: 300px;
+    padding: 0.75rem 1rem;
+    border: 2px solid #74b9ff;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.muscle-dropdown:focus {
+    outline: none;
+    border-color: #0984e3;
+    box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.2);
+}
+
+.body-map-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: start;
+}
+
+.body-view {
+    text-align: center;
+}
+
+/* View Toggle Buttons */
+.view-toggle {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.view-btn {
+    padding: 0.5rem 1.5rem;
+    border: 2px solid #74b9ff;
+    background: white;
+    color: #74b9ff;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: #74b9ff;
+    color: white;
+}
+
+.body-diagram {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.body-photo-container {
+    position: relative;
+    display: inline-block;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.body-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.view-label {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Muscle Overlay Positioning - Front View */
+.muscle-overlay {
+    position: absolute;
+    background: rgba(116, 185, 255, 0.3);
+    border: 2px solid rgba(116, 185, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.muscle-overlay:hover {
+    background: rgba(9, 132, 227, 0.5);
+    border-color: rgba(9, 132, 227, 0.8);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.muscle-overlay.selected {
+    background: rgba(225, 112, 85, 0.6);
+    border-color: rgba(225, 112, 85, 0.9);
+    opacity: 1;
+    animation: pulse 2s infinite;
+}
+
+/* Front View Muscle Positions */
+.chest { top: 22%; left: 35%; width: 30%; height: 12%; }
+.shoulders-left { top: 18%; left: 20%; width: 15%; height: 8%; }
+.shoulders-right { top: 18%; right: 20%; width: 15%; height: 8%; }
+.biceps-left { top: 25%; left: 12%; width: 12%; height: 15%; }
+.biceps-right { top: 25%; right: 12%; width: 12%; height: 15%; }
+.forearms-left { top: 42%; left: 8%; width: 10%; height: 12%; }
+.forearms-right { top: 42%; right: 8%; width: 10%; height: 12%; }
+.abs { top: 35%; left: 40%; width: 20%; height: 18%; }
+.obliques-left { top: 38%; left: 28%; width: 10%; height: 15%; }
+.obliques-right { top: 38%; right: 28%; width: 10%; height: 15%; }
+.quadriceps-left { top: 58%; left: 32%; width: 15%; height: 20%; }
+.quadriceps-right { top: 58%; right: 32%; width: 15%; height: 20%; }
+.calves-left { top: 82%; left: 35%; width: 12%; height: 15%; }
+.calves-right { top: 82%; right: 35%; width: 12%; height: 15%; }
+
+/* Back View Muscle Positions */
+.traps { top: 16%; left: 35%; width: 30%; height: 10%; }
+.shoulders-rear-left { top: 18%; left: 20%; width: 15%; height: 8%; }
+.shoulders-rear-right { top: 18%; right: 20%; width: 15%; height: 8%; }
+.lats-left { top: 28%; left: 25%; width: 18%; height: 20%; }
+.lats-right { top: 28%; right: 25%; width: 18%; height: 20%; }
+.lower-back { top: 42%; left: 38%; width: 24%; height: 12%; }
+.triceps-left { top: 28%; left: 12%; width: 12%; height: 15%; }
+.triceps-right { top: 28%; right: 12%; width: 12%; height: 15%; }
+.glutes-left { top: 55%; left: 32%; width: 15%; height: 12%; }
+.glutes-right { top: 55%; right: 32%; width: 15%; height: 12%; }
+.hamstrings-left { top: 68%; left: 32%; width: 15%; height: 18%; }
+.hamstrings-right { top: 68%; right: 32%; width: 15%; height: 18%; }
+.calves-back-left { top: 82%; left: 35%; width: 12%; height: 15%; }
+.calves-back-right { top: 82%; right: 35%; width: 12%; height: 15%; }
+
+.body-svg {
+    max-width: 100%;
+    height: auto;
+    transition: opacity 0.3s ease;
+}
+
+/* Body Parts Styling */
+.body-part {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    stroke: #2d3436;
+    stroke-width: 2;
+}
+
+.muscle-group {
+    fill: #74b9ff;
+    opacity: 0.7;
+}
+
+.muscle-group:hover {
+    fill: #0984e3;
+    opacity: 1;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 8px rgba(116, 185, 255, 0.6));
+}
+
+.muscle-group.selected {
+    fill: #e17055;
+    opacity: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.muscle-label {
+    font-size: 14px;
+    font-weight: bold;
+    fill: #2d3436;
+}
+
+/* Filters Panel */
+.filters-panel {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.filters-panel h3 {
+    margin-bottom: 1.5rem;
+    color: #2d3436;
+}
+
+.filter-group {
+    margin-bottom: 1rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #636e72;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #74b9ff;
+}
+
+.selected-muscle-info {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #74b9ff;
+}
+
+.selected-muscle-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2d3436;
+}
+
+.selected-muscle-info p {
+    margin: 0;
+    color: #636e72;
+    font-size: 0.9rem;
+}
+}
+
+/* Buttons */
+.btn-secondary {
+    background: #636e72;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+    background: #2d3436;
+}
+
+/* Selected Muscle Info */
+.selected-muscle {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+    color: white;
+    border-radius: 10px;
+}
+
+.selected-muscle h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Exercises Grid */
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.exercise-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.exercise-card h4 {
+    color: #2d3436;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.exercise-card p {
+    color: #636e72;
+    margin-bottom: 1rem;
+}
+
+.exercise-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.exercise-type {
+    background: #74b9ff;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.exercise-difficulty {
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.difficulty-beginner {
+    background: #00b894;
+    color: white;
+}
+
+.difficulty-intermediate {
+    background: #fdcb6e;
+    color: #2d3436;
+}
+
+.difficulty-advanced {
+    background: #e17055;
+    color: white;
+}
+
+/* Modal */
+.exercise-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #636e72;
+}
+
+.close-modal:hover {
+    color: #2d3436;
+}
+
+/* Footer */
+footer {
+    background: #2d3436;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: #636e72;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #74b9ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .muscle-dropdown {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .body-map-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .filters-panel {
+        order: -1;
+        padding: 1.5rem;
+        position: static;
+    }
+    
+    .body-diagram {
+        padding: 1rem;
+    }
+    
+    .view-toggle {
+        flex-wrap: wrap;
+    }
+    
+    .view-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Analytics Section */
+.analytics-section {
+    background: var(--card-bg);
+    padding: 3rem 0;
+    margin: 2rem 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.analytics-section h3 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+#progress-chart {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .timer-controls {
+        flex-wrap: wrap;
+    }
+    
+    .achievements {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+/* 3D Body Model */
+.body-3d-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+#body-3d-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.muscle-labels {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    pointer-events: none;
+}
+
+.muscle-label {
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.muscle-label.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.view-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.view-controls button {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.view-controls button:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+/* Exercise Animations */
+.exercise-animation {
+    width: 200px;
+    height: 150px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.exercise-animation img,
+.exercise-animation video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exercise-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.exercise-card:hover .exercise-animation {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Animation placeholder for exercises without videos */
+.animation-placeholder {
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+    margin: 10px 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Responsive 3D Model */
+@media (max-width: 768px) {
+    .body-3d-container {
+        width: 300px;
+        height: 450px;
+    }
+    
+    .view-controls button {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+/* Exercise Card Actions */
+.exercise-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+    justify-content: space-between;
+}
+
+.exercise-actions .btn-primary,
+.exercise-actions .btn-secondary {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exercise-actions .btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.exercise-actions .btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.exercise-actions .btn-secondary {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.exercise-actions .btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
