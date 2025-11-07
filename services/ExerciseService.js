@@ -237,10 +237,6 @@ class ExerciseService {
                 { type: 'weighted', data: { id: 111, name: 'Hyperextensions', description: 'Lower back extension', primaryMuscle: 'Lower Back', equipment: 'Machine', difficulty: 'Beginner' }},
                 { type: 'weighted', data: { id: 112, name: 'Reverse Hyperextensions', description: 'Reverse back extension', primaryMuscle: 'Lower Back', equipment: 'Machine', difficulty: 'Intermediate' }}
             ];
-                { type: 'weighted', data: { id: 6, name: 'Deadlift', description: 'Full body compound lift', primaryMuscle: 'Back', equipment: 'Barbell', difficulty: 'Advanced' }},
-                { type: 'weighted', data: { id: 7, name: 'Shoulder Press', description: 'Overhead pressing movement', primaryMuscle: 'Shoulders', equipment: 'Dumbbell', difficulty: 'Intermediate' }},
-                { type: 'weighted', data: { id: 8, name: 'Bicep Curls', description: 'Isolated bicep exercise', primaryMuscle: 'Biceps', equipment: 'Dumbbell', difficulty: 'Beginner' }}
-            ];
 
             for (const { type, data } of sampleExercises) {
                 const exercise = this.createExercise(type, data);
